@@ -278,6 +278,9 @@ table.kv td:last-child{font-family:var(--mono);color:var(--parchment);}
 .badge-maybe{background:rgba(199,154,91,0.15);color:var(--brass-light);}
 footer.site-footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--text-dim);}
 </style>
+<style>
+#reading-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;align-items:center}#reading-tools button{border:1px solid #718899;border-radius:20px;color:inherit;background:transparent;padding:10px 15px;font:inherit;font-size:14px;min-height:44px;cursor:pointer}#reading-tools button[aria-pressed=true]{background:#a2f3d6;color:#0a2630}body :focus-visible{outline:3px solid #55c9f1;outline-offset:3px}body.large-print #main :is(p,label,input,textarea,button,li,select,pre){font-size:18px!important;line-height:1.6;overflow-wrap:anywhere}body.cv-still *,body.cv-still *::before,body.cv-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}body.cv-still #cipherLine{visibility:hidden}.cv-skip{position:fixed;top:-120px;left:10px;z-index:9999;background:white;color:#092535;padding:14px}.cv-skip:focus{top:10px}#view-home .hero{border:1px solid #64849766;border-radius:22px;padding:clamp(20px,4vw,52px);background:radial-gradient(ellipse at top right,#308c8840,transparent 75%)}@media(max-width:650px){#main{min-width:0}#view-home .hero h1{font-size:clamp(30px,8vw,44px)}#reading-tools{padding-top:8px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -289,7 +292,7 @@ footer.site-footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--l
   </div>
   <div class="scrim" id="scrim"></div>
 
-  <nav class="dial" id="dial">
+  <a class="cv-skip" href="#main">Skip to content</a><nav class="dial" id="dial">
     <div class="brand">
       <div class="brand-mark">
         <div class="brand-seal">CV</div>
@@ -336,14 +339,14 @@ footer.site-footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--l
     </ul>
   </nav>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- ============ HOME ============ -->
     <section class="view active" id="view-home">
       <div class="hero">
         <span class="eyebrow">Cybersecurity portfolio build · runs entirely in your browser</span>
-        <h1>One vault.<br>Every cipher you need.</h1>
-        <p class="lede">Encrypt text and files, generate hashes and keys, learn how the primitives actually work — without a single byte ever leaving this tab.</p>
+        <h1>CryptoVault<br>Learning workspace</h1>
+        <p class="lede">Explore the examples with sample data. Keep real passwords, private keys and sensitive files out of this learning workspace.</p>
         <div class="cipher-line" id="cipherLine"></div>
       </div>
 
@@ -1410,6 +1413,9 @@ lessons.forEach(([title,body],i)=>{
 
 /* init */
 liveEncode();
+</script>
+<script>
+(()=>{const options=document.createElement('div');options.id='reading-tools';options.setAttribute('role','group');options.setAttribute('aria-label','Reading preferences');document.getElementById('main').prepend(options);for(const [key,label] of [['cv-still','Reduce motion'],['large-print','Larger type']]){const b=document.createElement('button');b.type='button';b.textContent=label;function set(on){document.body.classList.toggle(key,on);b.setAttribute('aria-pressed',String(on))}let on=key==='cv-still'&&matchMedia('(prefers-reduced-motion: reduce)').matches;try{const saved=localStorage.getItem('display:'+key);if(saved!==null)on=saved==='true'}catch{}set(on);b.onclick=()=>{const next=!document.body.classList.contains(key);set(next);try{localStorage.setItem('display:'+key,String(next))}catch{}};options.append(b)}})();
 </script>
 </body>
 </html>
